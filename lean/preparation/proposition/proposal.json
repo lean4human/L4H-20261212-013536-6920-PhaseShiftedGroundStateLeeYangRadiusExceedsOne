@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite connected simple graph with $n=|V|\\ge 2$.",
+      "id": "connected-finite-graph",
+      "lean_fragment": "    ∀ n : ℕ, 2 ≤ n →\n    ∀ G : SimpleGraph (Fin n), G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use one qubit at each vertex, take $0\\le s<1$, and choose an angle $\\theta_e\\in[0,2\\pi)$ independently for each edge $e\\in E$.",
+      "id": "parameter-and-edge-phases",
+      "lean_fragment": "    ∀ s : ℝ, 0 ≤ s → s < 1 →\n    ∀ θ : Fin n → Fin n → ℝ,\n      (∀ p q : Fin n, p < q → G.Adj p q → 0 ≤ θ p q ∧ θ p q < 2 * Real.pi) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $z\\in\\mathbb C$, define the two-qubit operator\n$$\nh(z)=\\lvert 00\\rangle\\langle 00\\rvert+z\\lvert 11\\rangle\\langle 00\\rvert\n+\\overline z\\lvert 00\\rangle\\langle 11\\rvert+|z|^2\\lvert 11\\rangle\\langle 11\\rvert .\n$$\nFor $e=\\{p,q\\}$, let $h_e(z)$ act as $h(z)$ on the qubits at $p,q$ and as the identity on the others.",
+      "id": "local-two-qubit-operator",
+      "lean_fragment": "      let localEntry (p q : Fin n) (z : ℂ) (y x : Fin n → Fin 2) : ℂ :=\n        if ∀ k : Fin n, k ≠ p → k ≠ q → y k = x k then\n          (if x p = 0 ∧ x q = 0 ∧ y p = 0 ∧ y q = 0 then 1 else 0) +\n          (if x p = 0 ∧ x q = 0 ∧ y p = 1 ∧ y q = 1 then z else 0) +\n          (if x p = 1 ∧ x q = 1 ∧ y p = 0 ∧ y q = 0 then (starRingEnd ℂ) z else 0) +\n          (if x p = 1 ∧ x q = 1 ∧ y p = 1 ∧ y q = 1 then ((Complex.normSq z : ℝ) : ℂ) else 0)\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set\n$$\nH_s(\\theta)=-\\sum_{e\\in E}h_e\\bigl(s e^{i\\theta_e}\\bigr).\n$$",
+      "id": "phase-shifted-hamiltonian",
+      "lean_fragment": "      let H (y x : Fin n → Fin 2) : ℂ :=\n        -(∑ p : Fin n, ∑ q : Fin n,\n          if p < q ∧ G.Adj p q then\n            localEntry p q ((s : ℂ) * Complex.exp ((θ p q : ℂ) * Complex.I)) y x\n          else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_{\\min}$ be the orthogonal projector onto the eigenspace of the smallest eigenvalue of $H_s(\\theta)$",
+      "id": "lowest-eigenvalue",
+      "lean_fragment": "      ∃ energy : ℝ, ∃ v : (Fin n → Fin 2) → ℂ,\n        v ≠ 0 ∧ isEigenvector energy v ∧\n        (∀ otherEnergy : ℝ, ∀ u : (Fin n → Fin 2) → ℂ,\n          u ≠ 0 → isEigenvector otherEnergy u → energy ≤ otherEnergy)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and set $v=P_{\\min}\\lvert 0^n\\rangle$. The paper shows that $v\\ne 0$ and chooses the ground state by normalizing this vector. A nonzero scalar factor leaves the zeros of its generating polynomial unchanged.",
+      "id": "vacuum-projection",
+      "lean_fragment": "        (∀ u : (Fin n → Fin 2) → ℂ, isEigenvector energy u →\n          (∑ x : (Fin n → Fin 2), (starRingEnd ℂ) (u x) * (vacuum x - v x)) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the computational-basis coefficients $v_x=\\langle x\\mid v\\rangle$ to define\n$$\nf_v(w)=\\sum_{x\\in\\{0,1\\}^{V}}v_x\\prod_{\\{p\\in V:x_p=1\\}}w_p .\n$$",
+      "id": "generating-polynomial",
+      "lean_fragment": "      let generatingPolynomial (v : (Fin n → Fin 2) → ℂ) (w : Fin n → ℂ) : ℂ :=\n        ∑ x : (Fin n → Fin 2),\n          v x * (Finset.univ.filter (fun k : Fin n => x k = 1)).prod (fun k => w k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every graph, parameter and edge-phase assignment above, does there exist a real $r>1$ such that $f_v(w)\\ne 0$ for every $w\\in\\mathbb C^{V}$ satisfying $|w_p|<r$ for all $p\\in V$?",
+      "id": "strict-open-polydisk",
+      "lean_fragment": "        (∃ r : ℝ, 1 < r ∧ ∀ w : Fin n → ℂ,\n          (∀ k : Fin n, ‖w k‖ < r) → generatingPolynomial v w ≠ 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bc30934dfb21fe5aab1fc81cc9afed9408d38815",
+  "reading": {
+    "en": {
+      "contribution": "The formulation specifies the selected ground state by projecting the all-zero basis state onto the lowest eigenspace. It records the strict radius bound as a precise quantified question and explains the separate proposal for an exact radius at positive coupling.",
+      "credit": "Benjamin Wong, Sergey Bravyi, David Gosset and Yinchen Liu posed the conjecture and its phase-shifted extension. They established the unit-radius result and treated the two-qubit case in the same paper.",
+      "motivation": "The authors show that the selected ground state has a generating polynomial with no zeros in the open unit polydisk. They ask whether the polynomial stays zero-free on a larger open polydisk for each connected interaction graph, coupling and assignment of edge phases.",
+      "statement": "For $z\\in\\mathbb C$, define the two-qubit operator\n$$\nh(z)=\\lvert 00\\rangle\\langle 00\\rvert+z\\lvert 11\\rangle\\langle 00\\rvert\n+\\overline z\\lvert 00\\rangle\\langle 11\\rvert+|z|^2\\lvert 11\\rangle\\langle 11\\rvert .\n$$\nFor $e=\\{p,q\\}$, let $h_e(z)$ act as $h(z)$ on the qubits at $p,q$ and as the identity on the others. Set\n$$\nH_s(\\theta)=-\\sum_{e\\in E}h_e\\bigl(s e^{i\\theta_e}\\bigr).\n$$\nLet $P_{\\min}$ be the orthogonal projector onto the eigenspace of the smallest eigenvalue of $H_s(\\theta)$, and set $v=P_{\\min}\\lvert 0^n\\rangle$. The paper shows that $v\\ne 0$ and chooses the ground state by normalizing this vector. A nonzero scalar factor leaves the zeros of its generating polynomial unchanged. Use the computational-basis coefficients $v_x=\\langle x\\mid v\\rangle$ to define\n$$\nf_v(w)=\\sum_{x\\in\\{0,1\\}^{V}}v_x\\prod_{\\{p\\in V:x_p=1\\}}w_p .\n$$\nFor every graph, parameter and edge-phase assignment above, does there exist a real $r>1$ such that $f_v(w)\\ne 0$ for every $w\\in\\mathbb C^{V}$ satisfying $|w_p|<r$ for all $p\\in V$?\n\nThis is the strict radius bound in the phase-shifted extension of Conjecture One. The conjecture also proposes the exact radius $s^{-1/2}$ for $0<s<1$, meaning zero-freeness on the open polydisk of that radius and failure of zero-freeness on every larger open polydisk.",
+      "title": "Lee–Yang radius above one for ground states of phase-shifted EPR-like Hamiltonians"
+    },
+    "zh": {
+      "contribution": "该表述用全零计算基态到最低本征空间的正交投影刻画所选基态，明确严格半径下界的量词，并交代正耦合时关于精确半径的另一项主张。",
+      "credit": "Benjamin Wong、Sergey Bravyi、David Gosset 和 Yinchen Liu 提出原猜想及其相移推广，并在同篇论文中证明单位半径结论和处理二量子比特情形。",
+      "motivation": "原作者证明所选基态的生成多项式在开单位多圆盘内无零点，并问对每个连通相互作用图、每个耦合参数及每组边相位，是否都能扩大开多圆盘而保持无零点。",
+      "statement": "对 $z\\in\\mathbb C$，定义二量子比特算符\n$$\nh(z)=\\lvert 00\\rangle\\langle 00\\rvert+z\\lvert 11\\rangle\\langle 00\\rvert\n+\\overline z\\lvert 00\\rangle\\langle 11\\rvert+|z|^2\\lvert 11\\rangle\\langle 11\\rvert .\n$$\n对边 $e=\\{p,q\\}$，令 $h_e(z)$ 在顶点 $p,q$ 对应的量子比特上作用为 $h(z)$，在其余量子比特上作用为恒等算符。设\n$$\nH_s(\\theta)=-\\sum_{e\\in E}h_e\\bigl(s e^{i\\theta_e}\\bigr).\n$$\n令 $P_{\\min}$ 为到 $H_s(\\theta)$ 最小本征值对应本征空间的正交投影，设 $v=P_{\\min}\\lvert 0^n\\rangle$。论文表明 $v\\ne 0$，并将此向量归一化以选定基态。乘以非零标量保持生成多项式的零点不变。用计算基系数 $v_x=\\langle x\\mid v\\rangle$ 定义\n$$\nf_v(w)=\\sum_{x\\in\\{0,1\\}^{V}}v_x\\prod_{\\{p\\in V:x_p=1\\}}w_p .\n$$\n对上述每个图、每个参数和每组边相位，是否都存在实数 $r>1$，使得对每个满足所有 $p\\in V$ 上 $|w_p|<r$ 的 $w\\in\\mathbb C^{V}$，都有 $f_v(w)\\ne 0$？\n\n这是猜想一相移推广中的严格半径下界。原猜想还提出，当 $0<s<1$ 时，精确半径为 $s^{-1/2}$，即生成多项式在这个半径的开多圆盘内无零点，而每个更大的开多圆盘内都有零点。",
+      "title": "相移类 EPR 哈密顿量的基态是否具有严格大于一的 Lee–Yang 半径"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-013536-6920-PhaseShiftedGroundStateLeeYangRadiusExceedsOne",
+  "review_scope": {
+    "boundary_cases": "The count of two, coupling zero and angle zero are admitted. Coupling one, a full-turn angle representative and the boundary of the polydisk are excluded by the stated strict inequalities.",
+    "correspondence": {
+      "conclusion": "For each admissible input there is a real radius strictly greater than one such that every complex point in the open polydisk has a nonzero polynomial value.",
+      "correspondence": "Ordering edge endpoints counts each undirected edge once. The minimum real eigenvalue and the vacuum residual orthogonal to its entire eigenspace specify the selected projection, whose normalization does not change the polynomial zeros.",
+      "definitions": "Equation Seventy-seven fixes the Hamiltonian and the ensuing zero-temperature limit selects its ground state. Equation Two and Definition One give the generating polynomial and open polydisk.",
+      "hypotheses": "The graph is finite, simple, connected and has at least two vertices. The coupling is at least zero and less than one, with an independent edge angle from zero inclusive to twice pi exclusive.",
+      "reviewer": "site-review-HnuBI9TC0RXaa8zowQA94MlwfaAPw2DWKRcxgcIfj2w",
+      "scope": "The frozen proposition is the strict radius bound at arbitrary edge phases. The more ambitious exact radius at positive coupling is explicitly described as an additional source assertion.",
+      "source_statement": "Section Five point Six on page twenty-six extends Conjectures One, Two and Three to edge phases. The first assertion of Conjecture One on page twenty-one asks for a common Lee–Yang radius strictly larger than one."
+    },
+    "dependencies": "The Hermitian finite-dimensional spectral theorem explains the normalized limit and the vacuum characterization. The paper provides the nonzero overlap. The Lean target imports Mathlib and makes the chosen state and the strict bound explicit.",
+    "domains": "Natural vertex counts, finite simple graphs, real couplings and angles, binary functions indexing the computational basis, and complex coordinate functions on the vertex set match the source domains.",
+    "nonvacuity": "The single-edge graph at zero coupling and zero phase is admissible. On the connected graph at zero coupling the all-zero basis state minimizes energy and its generating polynomial is the constant one.",
+    "preparer": "site-publication-bc30934dfb21fe5aab1fc81cc9afed9408d38815",
+    "reviewer": "site-review-HnuBI9TC0RXaa8zowQA94MlwfaAPw2DWKRcxgcIfj2w",
+    "source_sha256": "ab93d687a3706e83a581a776f704706d1381de5dca81a1823baffa93df98e2bb",
+    "target_digest": "c3f296c11b5ff40284f66f969fe3daad1af67bf6a493a13478d378285baa2310"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Wong",
+      "Sergey Bravyi",
+      "David Gosset",
+      "Yinchen Liu"
+    ],
+    "locator": "Section Five point Six, page twenty-six, the extension question after Equation Seventy-seven. See Conjecture One in Section Five point Four on page twenty-one.",
+    "path": "README.md",
+    "prior_credit": "Wong, Bravyi, Gosset and Liu formulated the question and established the unit-radius result and the two-qubit case in Section Five point Six.",
+    "revision": "bc30934dfb21fe5aab1fc81cc9afed9408d38815",
+    "sha256": "ab93d687a3706e83a581a776f704706d1381de5dca81a1823baffa93df98e2bb"
+  },
+  "source_digest": "ab93d687a3706e83a581a776f704706d1381de5dca81a1823baffa93df98e2bb",
+  "sources": {
+    "README.md": {
+      "sha256": "ab93d687a3706e83a581a776f704706d1381de5dca81a1823baffa93df98e2bb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ n : ℕ, 2 ≤ n →\n    ∀ G : SimpleGraph (Fin n), G.Connected →\n    ∀ s : ℝ, 0 ≤ s → s < 1 →\n    ∀ θ : Fin n → Fin n → ℝ,\n      (∀ p q : Fin n, p < q → G.Adj p q → 0 ≤ θ p q ∧ θ p q < 2 * Real.pi) →\n      let localEntry (p q : Fin n) (z : ℂ) (y x : Fin n → Fin 2) : ℂ :=\n        if ∀ k : Fin n, k ≠ p → k ≠ q → y k = x k then\n          (if x p = 0 ∧ x q = 0 ∧ y p = 0 ∧ y q = 0 then 1 else 0) +\n          (if x p = 0 ∧ x q = 0 ∧ y p = 1 ∧ y q = 1 then z else 0) +\n          (if x p = 1 ∧ x q = 1 ∧ y p = 0 ∧ y q = 0 then (starRingEnd ℂ) z else 0) +\n          (if x p = 1 ∧ x q = 1 ∧ y p = 1 ∧ y q = 1 then ((Complex.normSq z : ℝ) : ℂ) else 0)\n        else 0\n      let H (y x : Fin n → Fin 2) : ℂ :=\n        -(∑ p : Fin n, ∑ q : Fin n,\n          if p < q ∧ G.Adj p q then\n            localEntry p q ((s : ℂ) * Complex.exp ((θ p q : ℂ) * Complex.I)) y x\n          else 0)\n      let isEigenvector (energy : ℝ) (v : (Fin n → Fin 2) → ℂ) : Prop :=\n        ∀ y : Fin n → Fin 2, (∑ x : (Fin n → Fin 2), H y x * v x) = (energy : ℂ) * v y\n      let vacuum (x : Fin n → Fin 2) : ℂ := if x = (fun _ => 0) then 1 else 0\n      let generatingPolynomial (v : (Fin n → Fin 2) → ℂ) (w : Fin n → ℂ) : ℂ :=\n        ∑ x : (Fin n → Fin 2),\n          v x * (Finset.univ.filter (fun k : Fin n => x k = 1)).prod (fun k => w k)\n      ∃ energy : ℝ, ∃ v : (Fin n → Fin 2) → ℂ,\n        v ≠ 0 ∧ isEigenvector energy v ∧\n        (∀ otherEnergy : ℝ, ∀ u : (Fin n → Fin 2) → ℂ,\n          u ≠ 0 → isEigenvector otherEnergy u → energy ≤ otherEnergy) ∧\n        (∀ u : (Fin n → Fin 2) → ℂ, isEigenvector energy u →\n          (∑ x : (Fin n → Fin 2), (starRingEnd ℂ) (u x) * (vacuum x - v x)) = 0) ∧\n        (∃ r : ℝ, 1 < r ∧ ∀ w : Fin n → ℂ,\n          (∀ k : Fin n, ‖w k‖ < r) → generatingPolynomial v w ≠ 0)\n",
+    "state": "preparing",
+    "target_digest": "c3f296c11b5ff40284f66f969fe3daad1af67bf6a493a13478d378285baa2310"
+  },
+  "target_id": "proposition"
+}
