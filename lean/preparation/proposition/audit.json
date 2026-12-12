@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The single-edge graph on two vertices is included. Graphs with fewer vertices and disconnected graphs are excluded by the hypotheses.",
+      "clause": "connected-finite-graph",
+      "conclusion": "The zero-freeness claim applies to every graph in the stated family, with the radius chosen separately for each input.",
+      "definitions": "A simple graph on the finite labels zero through size minus one represents any finite simple interaction graph after relabeling.",
+      "dependencies": "The target uses the Mathlib simple graph and connectedness predicates for the underlying undirected graph.",
+      "hypotheses": "The size is at least two and the graph is connected, as required by Conjecture One.",
+      "nonvacuity": "The graph with two vertices joined by one edge supplies an admissible graph with the minimum size.",
+      "quantifiers": "The size and interaction graph are universally quantified before any spectral witnesses or radius.",
+      "scope_and_credit": "The graph conditions come from Conjecture One in Section Five point Four by Wong, Bravyi, Gosset and Liu.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints are handled by the two half-open intervals. In particular, the phase assignment with all angles zero is included.",
+      "clause": "parameter-and-edge-phases",
+      "conclusion": "The result is required for every representative phase assignment. Values on nonedges and reversed pairs do not occur in the Hamiltonian.",
+      "definitions": "Ordered vertex pairs in increasing order represent unordered edges, and the phase function restricts to those representatives.",
+      "dependencies": "The edge phase enters the local coefficient through the complex exponential with the positive imaginary phase convention.",
+      "hypotheses": "The coupling interval includes zero and excludes one. Each edge angle is at least zero and strictly less than twice pi.",
+      "nonvacuity": "Assigning the real parameter and every phase the value zero satisfies all these restrictions on any qualifying graph.",
+      "quantifiers": "For each graph, the target ranges over every allowed real parameter and independently over every assignment of phases to edges.",
+      "scope_and_credit": "Section Five point Six supplies arbitrary edge angles, and Conjecture One supplies the stricter range of the real parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A mismatch away from the endpoints forces the whole entry to vanish. Endpoint pairs of mixed bits contribute zero.",
+      "clause": "local-two-qubit-operator",
+      "conclusion": "Each term connects the indicated input and output pairs, with the parameter on the transition from two zeros to two ones.",
+      "definitions": "The four coefficients are one, the complex parameter, its conjugate and its squared modulus, in their respective computational basis positions.",
+      "dependencies": "Complex conjugation and squared norm implement the conjugate off-diagonal entry and the real diagonal coefficient cast to the complex numbers.",
+      "hypotheses": "With distinct endpoints, the identity on all other qubits requires the output and input bit strings to agree at every other position.",
+      "nonvacuity": "The local entry from the all-zero string to itself has value one for every complex coefficient.",
+      "quantifiers": "The local formula is evaluated for each edge and coefficient, with one matrix entry for every output and input bit string.",
+      "scope_and_credit": "The two-qubit operator is defined by the four bras and kets immediately before Equation Seventy-seven on page twenty-six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Setting all phases to zero recovers the unshifted Hamiltonian. Setting the real coupling to zero leaves the zero-pair projectors.",
+      "clause": "phase-shifted-hamiltonian",
+      "conclusion": "The global negative sign and edge phases give the Hamiltonian whose lowest eigenvalue is used in the ground state clause.",
+      "definitions": "The Hamiltonian is the negative of the sum of the extended local operators at the real coupling times the complex phase.",
+      "dependencies": "Each local matrix is Hermitian because its diagonal is real and its two nonzero off-diagonal positions are complex conjugates.",
+      "hypotheses": "Simple undirected adjacency and strict vertex order select precisely one representative of each original edge.",
+      "nonvacuity": "On a connected two-vertex graph, the negative sum consists of exactly the one specified local operator.",
+      "quantifiers": "The target defines each full matrix entry by summing over all vertex pairs with the upper-order edge test.",
+      "scope_and_credit": "Equation Seventy-seven in Section Five point Six defines the same sum and sign in the authors’ phase-shifted model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiplicity of the smallest eigenvalue is allowed. The zero vector is excluded from the test for competing eigenvalues.",
+      "clause": "lowest-eigenvalue",
+      "conclusion": "The exhibited state is nonzero and in the eigenspace for the smallest eigenvalue of the full Hamiltonian.",
+      "definitions": "The eigenvector predicate is the coordinate matrix equation for the full Hamiltonian acting on a complex state vector.",
+      "dependencies": "The other-energy comparison uses the previously defined matrix action on all computational basis coordinates.",
+      "hypotheses": "The interaction is a finite Hermitian matrix, so every eigenvalue is real and a smallest eigenvalue exists.",
+      "nonvacuity": "The finite Hermitian spectral theorem supplies a nonzero eigenvector of least energy on the nonempty state space.",
+      "quantifiers": "The proposed ground energy is real and is compared with every real eigenvalue that has a nonzero eigenvector.",
+      "scope_and_credit": "Section Five point Six selects a ground state from the lowest eigenspace. Simplicity of that eigenspace is outside this obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This characterization is valid for degenerate minima and agrees with the normalized low-temperature limit after scaling by its positive norm.",
+      "clause": "vacuum-projection",
+      "conclusion": "Together, membership and orthogonality of the vacuum residual characterize the orthogonal projection of the vacuum uniquely.",
+      "definitions": "The vacuum has coefficient one on the all-zero string and zero elsewhere. The pairing conjugates the testing vector.",
+      "dependencies": "Finite Hermitian spectral decomposition identifies the nonzero projection with the vector selected by the low-temperature limit up to normalization.",
+      "hypotheses": "The preceding eigenvector condition puts the selected state in the lowest eigenspace, and its nonzero requirement is explicit.",
+      "nonvacuity": "The authors establish a nonzero vacuum overlap from the unit Lee–Yang property of the ground state projector.",
+      "quantifiers": "The residual is tested against every vector of the lowest eigenspace after the graph, parameter, phases and least energy have been fixed.",
+      "scope_and_credit": "The vacuum-overlap result and the normalized ground state selection are in Section Five point Six after Equation Seventy-eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product at the all-zero bit string contributes the vacuum coefficient as the constant term.",
+      "clause": "generating-polynomial",
+      "conclusion": "The target evaluates the same generating polynomial as the source, with every variable occurring to at most the first power.",
+      "definitions": "Each monomial multiplies the variables at vertices where the bit is one and is weighted by the corresponding state coefficient.",
+      "dependencies": "The support of a bit string is represented by a finite set filter. Scaling the coefficients by a nonzero scalar preserves all zeros.",
+      "hypotheses": "The qubit basis consists of zero and one at each vertex, and the coefficients belong to the complex numbers.",
+      "nonvacuity": "The selected vector is nonzero and distinct bit strings give distinct monomials, so this polynomial is not identically zero.",
+      "quantifiers": "The polynomial sums over all bit strings and has one complex variable per vertex in the interaction graph.",
+      "scope_and_credit": "Section Two, Equation Two of the original paper defines this support-product generating polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Points on the radius boundary are outside the quantified disk. The zero coupling is included in the strict-radius claim.",
+      "clause": "strict-open-polydisk",
+      "conclusion": "The generating polynomial is nonzero at every point of the open polydisk, which is the affirmative direction of the source question.",
+      "definitions": "The polydisk uses the same real radius in every coordinate and the ordinary complex modulus in each strict coordinate inequality.",
+      "dependencies": "Definition One and Equations Three and Four give the common open-disk criterion used for the selected vector’s generating polynomial.",
+      "hypotheses": "The radius is strictly greater than one, and the polynomial test applies whenever all the coordinate moduli are strictly below it.",
+      "nonvacuity": "Each disk of radius greater than one contains the origin. The zero coupling gives the vacuum with constant polynomial one.",
+      "quantifiers": "For each admissible graph, parameter and phase assignment, one real radius is chosen before quantifying over all complex points.",
+      "scope_and_credit": "This is the first bound in Conjecture One as extended in Section Five point Six. The proposed exact radius is contextual in the frozen statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "173ee93242bcfe1c8f044ddac9a706809134ee70fde438830120e2d8815e94d8",
+  "repository": "lean4human/L4H-20261212-013536-6920-PhaseShiftedGroundStateLeeYangRadiusExceedsOne",
+  "reviewer_operation": "site-review-HnuBI9TC0RXaa8zowQA94MlwfaAPw2DWKRcxgcIfj2w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen claim covers the strict radius part of Conjecture One, expressly extended to arbitrary edge phases by the page twenty-six question. The connected finite graph, vertex count, coupling and phases, local matrix, negative edge sum, lowest eigenspace, nonzero vacuum projection, support polynomial and strict open-polydisk nonvanishing are all anchored below. The normalized source state is a nonzero scalar multiple of the projection. The separate exact-radius assertion at positive coupling is stated as context, alongside source results at the unit radius and for two qubits.",
+  "source_digest": "ab93d687a3706e83a581a776f704706d1381de5dca81a1823baffa93df98e2bb",
+  "target_id": "proposition"
+}

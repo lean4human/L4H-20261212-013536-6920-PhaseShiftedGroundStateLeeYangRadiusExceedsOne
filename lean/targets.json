@@ -24,6 +24,30 @@
           "value": "该问题考察在每个连通相互作用图和任意边相位下，所选基态的生成多项式是否都能在某个大于单位多圆盘的开多圆盘内保持无零点。"
         }
       },
+      "review": {
+        "boundary_cases": "The count of two, coupling zero and angle zero are admitted. Coupling one, a full-turn angle representative and the boundary of the polydisk are excluded by the stated strict inequalities.",
+        "correspondence": {
+          "conclusion": "For each admissible input there is a real radius strictly greater than one such that every complex point in the open polydisk has a nonzero polynomial value.",
+          "correspondence": "Ordering edge endpoints counts each undirected edge once. The minimum real eigenvalue and the vacuum residual orthogonal to its entire eigenspace specify the selected projection, whose normalization does not change the polynomial zeros.",
+          "definitions": "Equation Seventy-seven fixes the Hamiltonian and the ensuing zero-temperature limit selects its ground state. Equation Two and Definition One give the generating polynomial and open polydisk.",
+          "hypotheses": "The graph is finite, simple, connected and has at least two vertices. The coupling is at least zero and less than one, with an independent edge angle from zero inclusive to twice pi exclusive.",
+          "reviewer": "site-review-HnuBI9TC0RXaa8zowQA94MlwfaAPw2DWKRcxgcIfj2w",
+          "scope": "The frozen proposition is the strict radius bound at arbitrary edge phases. The more ambitious exact radius at positive coupling is explicitly described as an additional source assertion.",
+          "source_statement": "Section Five point Six on page twenty-six extends Conjectures One, Two and Three to edge phases. The first assertion of Conjecture One on page twenty-one asks for a common Lee–Yang radius strictly larger than one."
+        },
+        "dependencies": "The Hermitian finite-dimensional spectral theorem explains the normalized limit and the vacuum characterization. The paper provides the nonzero overlap. The Lean target imports Mathlib and makes the chosen state and the strict bound explicit.",
+        "domains": "Natural vertex counts, finite simple graphs, real couplings and angles, binary functions indexing the computational basis, and complex coordinate functions on the vertex set match the source domains.",
+        "evidence": {
+          "audit_sha256": "95d8a8d5f781bf7a4dbae4747f8557b49b10f22c52f6975ceceb6ee5f9e9e323",
+          "owner_pull_request": 1,
+          "proposal_sha256": "173ee93242bcfe1c8f044ddac9a706809134ee70fde438830120e2d8815e94d8"
+        },
+        "nonvacuity": "The single-edge graph at zero coupling and zero phase is admissible. On the connected graph at zero coupling the all-zero basis state minimizes energy and its generating polynomial is the constant one.",
+        "preparer": "site-publication-bc30934dfb21fe5aab1fc81cc9afed9408d38815",
+        "reviewer": "site-review-HnuBI9TC0RXaa8zowQA94MlwfaAPw2DWKRcxgcIfj2w",
+        "source_sha256": "ab93d687a3706e83a581a776f704706d1381de5dca81a1823baffa93df98e2bb",
+        "target_digest": "c3f296c11b5ff40284f66f969fe3daad1af67bf6a493a13478d378285baa2310"
+      },
       "source": {
         "authors": [
           "Benjamin Wong",
@@ -37,7 +61,7 @@
         "revision": "bc30934dfb21fe5aab1fc81cc9afed9408d38815",
         "sha256": "ab93d687a3706e83a581a776f704706d1381de5dca81a1823baffa93df98e2bb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c3f296c11b5ff40284f66f969fe3daad1af67bf6a493a13478d378285baa2310"
     }
   }
