@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-013536-6920-PhaseShiftedGroundStateLeeYangRadiusExceedsOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $z\\in\\mathbb C$, define the two-qubit operator\n$$\nh(z)=\\lvert 00\\rangle\\langle 00\\rvert+z\\lvert 11\\rangle\\langle 00\\rvert\n+\\overline z\\lvert 00\\rangle\\langle 11\\rvert+|z|^2\\lvert 11\\rangle\\langle 11\\rvert .\n$$\nFor $e=\\{p,q\\}$, let $h_e(z)$ act as $h(z)$ on the qubits at $p,q$ and as the identity on the others. Set\n$$\nH_s(\\theta)=-\\sum_{e\\in E}h_e\\bigl(s e^{i\\theta_e}\\bigr).\n$$\nLet $P_{\\min}$ be the orthogonal projector onto the eigenspace of the smallest eigenvalue of $H_s(\\theta)$, and set $v=P_{\\min}\\lvert 0^n\\rangle$. The paper shows that $v\\ne 0$ and chooses the ground state by normalizing this vector. A nonzero scalar factor leaves the zeros of its generating polynomial unchanged. Use the computational-basis coefficients $v_x=\\langle x\\mid v\\rangle$ to define\n$$\nf_v(w)=\\sum_{x\\in\\{0,1\\}^{V}}v_x\\prod_{\\{p\\in V:x_p=1\\}}w_p .\n$$\nFor every graph, parameter and edge-phase assignment above, does there exist a real $r>1$ such that $f_v(w)\\ne 0$ for every $w\\in\\mathbb C^{V}$ satisfying $|w_p|<r$ for all $p\\in V$?\n\nThis is the strict radius bound in the phase-shifted extension of Conjecture One. The conjecture also proposes the exact radius $s^{-1/2}$ for $0<s<1$, meaning zero-freeness on the open polydisk of that radius and failure of zero-freeness on every larger open polydisk.",
+          "title": "Lee–Yang radius above one for ground states of phase-shifted EPR-like Hamiltonians",
+          "value": "The question asks whether the generating polynomial of the selected ground state stays zero-free beyond the unit polydisk for every connected interaction graph and arbitrary edge phases."
+        },
+        "zh": {
+          "statement": "对 $z\\in\\mathbb C$，定义二量子比特算符\n$$\nh(z)=\\lvert 00\\rangle\\langle 00\\rvert+z\\lvert 11\\rangle\\langle 00\\rvert\n+\\overline z\\lvert 00\\rangle\\langle 11\\rvert+|z|^2\\lvert 11\\rangle\\langle 11\\rvert .\n$$\n对边 $e=\\{p,q\\}$，令 $h_e(z)$ 在顶点 $p,q$ 对应的量子比特上作用为 $h(z)$，在其余量子比特上作用为恒等算符。设\n$$\nH_s(\\theta)=-\\sum_{e\\in E}h_e\\bigl(s e^{i\\theta_e}\\bigr).\n$$\n令 $P_{\\min}$ 为到 $H_s(\\theta)$ 最小本征值对应本征空间的正交投影，设 $v=P_{\\min}\\lvert 0^n\\rangle$。论文表明 $v\\ne 0$，并将此向量归一化以选定基态。乘以非零标量保持生成多项式的零点不变。用计算基系数 $v_x=\\langle x\\mid v\\rangle$ 定义\n$$\nf_v(w)=\\sum_{x\\in\\{0,1\\}^{V}}v_x\\prod_{\\{p\\in V:x_p=1\\}}w_p .\n$$\n对上述每个图、每个参数和每组边相位，是否都存在实数 $r>1$，使得对每个满足所有 $p\\in V$ 上 $|w_p|<r$ 的 $w\\in\\mathbb C^{V}$，都有 $f_v(w)\\ne 0$？\n\n这是猜想一相移推广中的严格半径下界。原猜想还提出，当 $0<s<1$ 时，精确半径为 $s^{-1/2}$，即生成多项式在这个半径的开多圆盘内无零点，而每个更大的开多圆盘内都有零点。",
+          "title": "相移类 EPR 哈密顿量的基态是否具有严格大于一的 Lee–Yang 半径",
+          "value": "该问题考察在每个连通相互作用图和任意边相位下，所选基态的生成多项式是否都能在某个大于单位多圆盘的开多圆盘内保持无零点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Wong",
+          "Sergey Bravyi",
+          "David Gosset",
+          "Yinchen Liu"
+        ],
+        "locator": "Section Five point Six, page twenty-six, the extension question after Equation Seventy-seven. See Conjecture One in Section Five point Four on page twenty-one.",
+        "path": "README.md",
+        "prior_credit": "Wong, Bravyi, Gosset and Liu formulated the question and established the unit-radius result and the two-qubit case in Section Five point Six.",
+        "revision": "bc30934dfb21fe5aab1fc81cc9afed9408d38815",
+        "sha256": "ab93d687a3706e83a581a776f704706d1381de5dca81a1823baffa93df98e2bb"
+      },
+      "state": "preparing",
+      "target_digest": "c3f296c11b5ff40284f66f969fe3daad1af67bf6a493a13478d378285baa2310"
+    }
+  }
 }
